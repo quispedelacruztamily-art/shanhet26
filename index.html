@@ -769,7 +769,7 @@
             <div class="divisor-corazon">✦ • ✦</div>
             <p class="texto-editorial">
               En esta invitación podrás ver el tiempo que falta para nuestra ceremonia, conocer el día,
-              la hora y el lugar en La Kascada - Cajabamba, y confirmar tu asistencia hasta el lunes 14 de diciembre a la 1:00 p.m.
+              la hora y el lugar en La Kaskada - Cajabamba, y confirmar tu asistencia hasta el lunes 14 de diciembre a la 1:00 p.m.
             </p>
           </div>
 
@@ -793,7 +793,7 @@
                 <div class="feature-icono">📅</div>
                 <div class="feature-texto">
                   <strong>Datos del Evento</strong>
-                  <span>17 de Diciembre del 2026 • 7:00 p.m. • La Kascada - Cajabamba.</span>
+                  <span>17 de Diciembre del 2026 • 7:00 p.m. • La Kaskada - Cajabamba.</span>
                 </div>
               </li>
               <li class="feature-fila">
@@ -887,12 +887,13 @@
               <option value="" selected disabled>Selecciona tu relación</option>
               <option value="Profesor">Profesor</option>
               <option value="Director">Director</option>
+              <option value="Padrino o madrina">Padrino o madrina</option>
               <option value="Pareja de promoción">Pareja de promoción</option>
               <option value="Pariente de alumna">Pariente de alumna</option>
             </select>
           </div>
 
-          <!-- Cuadro condicional al elegir Pareja de promoción o Pariente de alumna -->
+          <!-- Cuadro condicional al elegir Padrino o madrina, Pareja de promoción o Pariente de alumna -->
           <div class="cuadro-alumna" id="cuadroAlumna">
             <label for="nombreAlumna" id="etiquetaAlumna">¿De qué alumna eres?</label>
             <input
@@ -1069,7 +1070,12 @@
 
     selectRelacion.addEventListener("change", () => {
       const valor = selectRelacion.value;
-      if (valor === "Pareja de promoción") {
+      if (valor === "Padrino o madrina") {
+        cuadroAlumna.classList.add("activo");
+        etiquetaAlumna.textContent = "¿De qué alumna eres padrino o madrina?";
+        inputAlumna.placeholder = "Escribe el nombre de la alumna";
+        inputAlumna.required = true;
+      } else if (valor === "Pareja de promoción") {
         cuadroAlumna.classList.add("activo");
         etiquetaAlumna.textContent = "¿De qué alumna eres pareja de promoción?";
         inputAlumna.placeholder = "Escribe el nombre de la alumna";
@@ -1104,7 +1110,7 @@
         return;
       }
 
-      if ((relacion === "Pareja de promoción" || relacion === "Pariente de alumna") && !alumna) {
+      if ((relacion === "Padrino o madrina" || relacion === "Pareja de promoción" || relacion === "Pariente de alumna") && !alumna) {
         estadoEnvio.className = "estado-envio error";
         estadoEnvio.textContent = "Por favor indica el nombre de la alumna.";
         inputAlumna.focus();
