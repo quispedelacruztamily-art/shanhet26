@@ -769,7 +769,7 @@
             <div class="divisor-corazon">✦ • ✦</div>
             <p class="texto-editorial">
               En esta invitación podrás ver el tiempo que falta para nuestra ceremonia, conocer el día,
-              la hora y el lugar en La Kascada - Cajabamba, y confirmar tu asistencia hasta el lunes 14 de diciembre a la 1:00 p.m.
+              la hora y el lugar en La Kascada - Cajabamba, y confirmar tu asistencia hasta el martes 15 de diciembre a las 6:00 p.m.
             </p>
           </div>
 
@@ -786,7 +786,7 @@
                 <div class="feature-icono">✉</div>
                 <div class="feature-texto">
                   <strong>Confirmación de Asistencia</strong>
-                  <span>Disponible hasta el lunes 14 de diciembre del 2026 a la 1:00 p.m.</span>
+                  <span>Disponible hasta el martes 15 de diciembre del 2026 a las 6:00 p.m.</span>
                 </div>
               </li>
               <li class="feature-fila">
@@ -865,7 +865,7 @@
         <div class="divisor-corazon">✦ • ✦</div>
 
         <div class="aviso-caducidad" id="avisoCaducidad">
-          ⏳ Fecha límite para confirmar asistencia: <strong>Lunes 14 de Diciembre del 2026 a la 1:00 p.m.</strong>
+          ⏳ Fecha límite para confirmar asistencia: <strong>Martes 15 de Diciembre del 2026 a las 6:00 p.m.</strong>
         </div>
 
         <form id="formConfirmacion">
@@ -1033,7 +1033,7 @@
     document.addEventListener("touchstart", activarAlPrimerToque, { once: true });
 
     // =========================================================================
-    // 5. CADUCIDAD (LUNES 14 DE DICIEMBRE DE 2026 A LA 1:00 P.M.) + APPS SCRIPT
+    // 5. CADUCIDAD (MARTES 15 DE DICIEMBRE DE 2026 A LAS 6:00 P.M.) + APPS SCRIPT
     // =========================================================================
     const selectRelacion = document.getElementById("relacion");
     const cuadroAlumna = document.getElementById("cuadroAlumna");
@@ -1044,14 +1044,14 @@
     const btnConfirmar = document.getElementById("btnConfirmar");
     const avisoCaducidad = document.getElementById("avisoCaducidad");
 
-    const FECHA_LIMITE_CONFIRMACION = new Date("2026-12-14T13:00:00-05:00").getTime();
+    const FECHA_LIMITE_CONFIRMACION = new Date("2026-12-15T18:00:00-05:00").getTime();
     const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWMFVJaT3cuhbtilJcw1NJ3_PULrE6qUwWZAx9wen4RqIAZugvjKzcYz12HgiG2Xi1/exec";
 
     function verificarCaducidadAsistencia() {
       const haCaducado = Date.now() >= FECHA_LIMITE_CONFIRMACION;
       if (haCaducado) {
         avisoCaducidad.innerHTML =
-          "⛔ El plazo para confirmar asistencia venció el <strong>lunes 14 de diciembre del 2026 a la 1:00 p.m.</strong>";
+          "⛔ El plazo para confirmar asistencia venció el <strong>martes 15 de diciembre del 2026 a las 6:00 p.m.</strong>";
         document.getElementById("nombres").disabled = true;
         document.getElementById("apellidos").disabled = true;
         selectRelacion.disabled = true;
@@ -1060,7 +1060,7 @@
         btnConfirmar.textContent = "Confirmaciones cerradas";
         estadoEnvio.className = "estado-envio error";
         estadoEnvio.textContent =
-          "La fecha límite para confirmar asistencia (lunes 14 de diciembre a la 1:00 p.m.) ya finalizó.";
+          "La fecha límite para confirmar asistencia (martes 15 de diciembre a las 6:00 p.m.) ya finalizó.";
       }
       return haCaducado;
     }
